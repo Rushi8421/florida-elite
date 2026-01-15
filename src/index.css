@@ -1,0 +1,257 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Luxury Real Estate Design System - Florida Elite Concierge */
+
+@layer base {
+  :root {
+    /* Luxury Color Palette */
+    --navy-deep: 210 100% 12%;              /* Deep navy blue for trust */
+    --navy-medium: 210 50% 25%;             /* Medium navy for depth */
+    --gold-primary: 43 74% 49%;             /* Luxury gold accent */
+    --gold-light: 43 74% 65%;               /* Light gold for highlights */
+    --gold-dark: 43 74% 35%;                /* Dark gold for emphasis */
+    
+    --pearl-white: 60 20% 98%;              /* Elegant white */
+    --champagne: 41 28% 92%;                /* Soft beige/champagne */
+    --sand-light: 41 20% 95%;               /* Light sand background */
+    
+    /* Semantic Design Tokens */
+    --background: var(--pearl-white);
+    --foreground: var(--navy-deep);
+    
+    --luxury-primary: var(--navy-deep);
+    --luxury-primary-foreground: var(--pearl-white);
+    --luxury-accent: var(--gold-primary);
+    --luxury-accent-foreground: var(--navy-deep);
+    
+    --card: var(--pearl-white);
+    --card-foreground: var(--navy-deep);
+    --card-luxury: var(--champagne);
+    
+    --muted: var(--sand-light);
+    --muted-foreground: var(--navy-medium);
+    
+    --border: 41 20% 88%;
+    --input: var(--champagne);
+    --ring: var(--gold-primary);
+    
+    /* Luxury Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--navy-deep)), hsl(var(--navy-medium)));
+    --gradient-luxury: linear-gradient(135deg, hsl(var(--gold-dark)), hsl(var(--gold-primary)));
+    --gradient-sunset: linear-gradient(135deg, hsl(var(--navy-deep)), hsl(var(--gold-primary)));
+    --gradient-subtle: linear-gradient(180deg, hsl(var(--pearl-white)), hsl(var(--sand-light)));
+    
+    /* Luxury Shadows */
+    --shadow-luxury: 0 25px 50px -12px hsl(var(--navy-deep) / 0.25);
+    --shadow-gold: 0 10px 40px -10px hsl(var(--gold-primary) / 0.3);
+    --shadow-elegant: 0 4px 20px -4px hsl(var(--navy-deep) / 0.1);
+    
+    /* Typography Scale */
+    --font-luxury: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+    
+    /* Animation Curves */
+    --ease-luxury: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+    
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+
+  /* Luxury Typography */
+  .font-luxury {
+    font-family: var(--font-luxury);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+}
+
+@layer components {
+  /* Luxury Button Variants */
+  .btn-luxury {
+    @apply bg-gradient-to-r from-gold-dark to-gold-primary text-luxury-accent-foreground;
+    @apply px-8 py-4 rounded-lg font-semibold text-lg;
+    @apply shadow-gold hover:shadow-luxury transition-all duration-300;
+    @apply hover:scale-105 hover:from-gold-primary hover:to-gold-light;
+  }
+
+  .btn-luxury-outline {
+    @apply border-2 border-gold-primary text-gold-primary bg-transparent;
+    @apply px-8 py-4 rounded-lg font-semibold text-lg;
+    @apply hover:bg-gold-primary hover:text-luxury-accent-foreground;
+    @apply transition-all duration-300 hover:shadow-gold;
+  }
+
+  /* Luxury Card */
+  .card-luxury {
+    @apply bg-card-luxury backdrop-blur-sm rounded-xl;
+    @apply shadow-elegant hover:shadow-luxury transition-all duration-500;
+    @apply border border-border/20 hover:border-gold-primary/30;
+  }
+
+  /* Gradient Utilities */
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .bg-gradient-luxury {
+    background: var(--gradient-luxury);
+  }
+
+  .bg-gradient-sunset {
+    background: var(--gradient-sunset);
+  }
+
+  .bg-gradient-subtle {
+    background: var(--gradient-subtle);
+  }
+
+  /* Luxury Text Effects */
+  .text-luxury-hero {
+    @apply font-luxury text-6xl md:text-7xl lg:text-8xl font-bold;
+    @apply bg-gradient-to-r from-pearl-white to-gold-light bg-clip-text text-transparent;
+    @apply leading-tight tracking-tight;
+  }
+
+  .text-luxury-heading {
+    @apply font-luxury text-4xl md:text-5xl lg:text-6xl font-semibold;
+    @apply text-luxury-primary leading-tight;
+  }
+
+  .text-luxury-subheading {
+    @apply font-luxury text-2xl md:text-3xl font-medium;
+    @apply text-navy-medium;
+  }
+
+  /* Smooth Scrolling */
+  .smooth-scroll {
+    scroll-behavior: smooth;
+  }
+
+  /* Parallax Effect */
+  .parallax {
+    transform: translateZ(0);
+    will-change: transform;
+  }
+
+  /* Luxury Animations */
+  .fade-in-up {
+    @apply opacity-0 translate-y-8;
+    animation: fadeInUp 0.8s var(--ease-luxury) forwards;
+  }
+
+  .fade-in-left {
+    @apply opacity-0 -translate-x-8;
+    animation: fadeInLeft 0.8s var(--ease-luxury) forwards;
+  }
+
+  .fade-in-right {
+    @apply opacity-0 translate-x-8;
+    animation: fadeInRight 0.8s var(--ease-luxury) forwards;
+  }
+}
+
+@layer utilities {
+  /* Custom Shadow Utilities */
+  .shadow-luxury {
+    box-shadow: var(--shadow-luxury);
+  }
+
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
